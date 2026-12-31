@@ -2,8 +2,8 @@
 
 Open coffee minerals: four single-salt concentrates to mix at home, modelled on Lotus Drops.
 
-The website covers how to make them, how to use them, how they were tested, and how to test your own.
-It is built, but not published yet.
+The [website](https://stassinari.github.io/snowdrops/) covers how to make them, how to use them, how
+they were tested, and how to test your own.
 
 | Where | What |
 | --- | --- |

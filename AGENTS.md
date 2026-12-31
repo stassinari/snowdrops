@@ -7,7 +7,8 @@ Read `docs/design.md` and `BACKLOG.md` first.
 - **Keep process minimal.** One Markdown backlog, one design doc. No extra tools or ceremony.
 - **Work from `BACKLOG.md`**, one item at a time. Delete finished items; record any decision in
   `docs/design.md`.
-- **Never commit, push or create branches without being asked**, every time.
+- **Commit to the `website` branch and push as you go.** Ask before touching `main`, or creating
+  other branches.
 - **This repo is public.** Check photos for location data and files for private links before they
   are committed.
 - **Visual design happens in OpenPencil.**

@@ -1,9 +1,8 @@
 # Website design
 
-**Status:** behaviour agreed on 29 Dec 2026, and split into pages on 31 Dec. The look is
-drawn on the page "Screens" in `designs/snowdrops.fig`, from the parts on "Components". Older pages,
-including "All screens", are history. Items marked *proposed* have not been
-confirmed by Saverio.
+**Status:** behaviour agreed on 29 Dec 2026, split into pages on 31 Dec, and the build agreed the
+same day. The look is drawn on the page "Screens" in `designs/snowdrops.fig`, from the parts on
+"Components". Older pages, including "All screens", are history.
 
 ## Purpose
 
@@ -12,7 +11,7 @@ Lympha. It should be trustworthy, and not claim more than was tested.
 
 ## Shape
 
-Four pages, built with Astro, with React only for the interactive parts. No server or accounts. Longer
+Four pages, plus Share and the page a shared link opens, built with Astro, with React only for the interactive parts. No server or accounts. Longer
 material is linked in the repo. The small amount of maths shared with Lympha is copied, so the
 projects stay independent.
 
@@ -28,7 +27,7 @@ Home, Brew and Share give the strength beside the labels, and step 6 of mixing p
 bottle, because drop counts depend on it.
 
 **Layout.** Phone first. Desktop is drawn in two columns, but one or two is undecided: compare them in
-the built site, where it is a small change. At 320 px the labels, drop counts and readings wrap onto two
+the built site, with a temporary switch in the footer. At 320 px the labels, drop counts and readings wrap onto two
 rows, and the Mix stages show only the current name.
 
 ### Mix stages
@@ -63,11 +62,11 @@ Nothing is sent anywhere.
 ## Look
 
 - **Background:** one green all over, light or dark. No separate header band.
-- **Theme:** light and dark. *Proposed:* it follows the device setting.
+- **Theme:** light and dark, following the device setting.
 - **Shades:** four light and four dark are still in the running. A picker in the footer sets one of
   each, so they can be compared on real devices. Picking a shade shows it at once, whatever the
-  device setting. The browser remembers the choice, and it applies to
-  every page. Mint and Forest are only the starting pair. Once a pair is chosen, the picker can go.
+  device setting, until the device next switches between light and dark. The browser remembers the
+  choice, and it applies to every page. Mint and Forest are only the starting pair. Once a pair is chosen, the picker can go.
 - **Type:** Besley for headings and drop counts, Public Sans for everything else.
 - **Bottle colours:** hardness is warm, alkalinity is cool. They stay clear of Lotus's colours. Green
   is kept for the site, so no bottle uses it. Colour never stands alone: the symbol is always there.
@@ -108,8 +107,8 @@ Mix and Brew use one setup. Each bottle has three values:
 | Value | Default | Notes |
 | --- | --- | --- |
 | Strength | 50% of a Lotus round drop | 25–100%. One value for all four until split per bottle. |
-| Drop weight | 72 mg | One per bottle, from dropper calibration. |
-| Total | 60 g | Salt plus water. Original bottles hold about 60 ml. |
+| Drop weight | 72 mg | One per bottle, from dropper calibration. Rounded to whole mg, so the label, link and amounts agree. 20–150 mg. |
+| Total | 60 g | Salt plus water. Original bottles hold about 60 ml. 10–1,000 g. |
 
 ### Mix
 
@@ -127,14 +126,16 @@ Mix and Brew use one setup. Each bottle has three values:
 | Potassium | 3.35 g | 56.65 g |
 
 **Sodium limit.** The calculator warns when sodium will not fully dissolve, gives the highest strength
-that will, and offers to set sodium to 50%. This depends on
+that will, and offers to set sodium to 50%. Where 50% is too close to the limit, it offers the
+highest 5% step that is at least 5 points below it: 40% for 35 mg drops. The warning also shows on
+the standard setup. This depends on
 strength and drop weight together. Taking 9.6 g per 100 g of water at 20°C, the ceiling is about
 93% with 72 mg drops and 65% with 50 mg drops. The solubility figure needs a published source.
 
 ### Brew
 
 Pick one of the seven recipes in `handoff/data/recipes.json`, credited to its author, and enter the
-water as a plain number in ml, 1000 by default. The result is whole drops per bottle.
+water as a plain number in ml, 1000 by default and up to 10,000. The recipe list is the device's own. The result is whole drops per bottle.
 
     ppm_per_drop_at_1_l = 8.036 × strength (Mg, Ca) or 4.018 × strength (Na, K)
     drops = round(target_ppm × litres / ppm_per_drop_at_1_l)
@@ -144,7 +145,7 @@ water as a plain number in ml, 1000 by default. The result is whole drops per bo
 - Drop weight and total do not appear here: the salt was already weighed for the dropper.
 - Check: Rao's Recipe at 1 L and 50% gives Mg 8, Ca 10, Na 6, K 4.
 - There are no custom water recipes in the first version.
-- *Proposed:* with no bottles saved, the counts are for half strength, and the page says so.
+- With no bottles saved, the counts are for half strength, and the page says so.
 
 ## Sharing
 
@@ -157,7 +158,7 @@ The link opens Home with the shared bottles on it, and offers two ways on:
 - **"I want to make my own"** goes to Mix with the strength and total filled in. Drop weights are not
   carried over, because they belong to the droppers.
 
-If the browser already holds other bottles, the page asks before replacing them. *Proposed:* it also
+If the browser already holds other bottles, the page asks before replacing them. It also
 offers to brew without saving.
 
 The format is `/shared?v=1&s=50&d=72&t=60`:
@@ -173,6 +174,16 @@ The format is `/shared?v=1&s=50&d=72&t=60`:
   `d=72,70,75,72`.
 - Every value is always written, even defaults, so old links survive a change of defaults.
 - The brew recipe and water volume are left out: the link describes the bottles, not a brew.
+
+## Build
+
+- Plain CSS, with the design file's variables as CSS variables. Fonts are served from the site, so
+  nothing loads from third parties.
+- The maths, share links and saved data are plain modules in `src/lib`, tested with Vitest. The
+  flows are tested in a real browser with Playwright.
+- Hosted on GitHub Pages for now. The final address will be `snowdrops.saverio.dev` or
+  `saverio.dev/snowdrops`. Settle it before printing a QR code.
+- Factual claims on the site, such as solubility, link to their source.
 
 ## Licences
 

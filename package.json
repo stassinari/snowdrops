@@ -1,0 +1,32 @@
+{
+  "name": "snowdrops",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:flows": "astro build && playwright test"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.12",
+    "@fontsource-variable/besley": "^6.0.1",
+    "@fontsource-variable/public-sans": "^6.0.2",
+    "astro": "^7.5.7",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

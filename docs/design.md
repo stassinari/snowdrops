@@ -64,8 +64,10 @@ Nothing is sent anywhere.
 - **Bottle colours:** hardness is warm, alkalinity is cool. They stay clear of Lotus's colours. Green
   is kept for the site, so no bottle uses it. Colour never stands alone: the symbol is always there.
 - **Bottle chips:** the same width within a table or chart, with the text centred.
-- **Buttons and radio pickers:** filled, never outline only. Secondary buttons and unselected pickers
-  are slightly lighter than the page. A selected picker also gets a border.
+- **Buttons:** secondary buttons have a fill slightly lighter than the page, and an outline. Either
+  alone does not read as a button.
+- **Radio pickers:** the same lighter fill, without an outline. The selected one is brighter, with a
+  border. Empty radio circles are filled like checkboxes: white in the light theme.
 - **Flower:** geometric, with real gaps between the petals, not outlines. The large one, with its stem,
   is on Home only. The small logo is just the three petals.
 

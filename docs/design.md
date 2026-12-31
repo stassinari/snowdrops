@@ -1,7 +1,8 @@
 # Website design
 
-**Status:** behaviour agreed on 29 Dec 2026. The look is not designed. Items marked *proposed*
-have not been confirmed by Saverio.
+**Status:** behaviour agreed on 29 Dec 2026, and split into pages on 31 Dec. The look is being
+drawn in greyscale in `designs/snowdrops.fig`. Items marked *proposed* have not been confirmed by
+Saverio.
 
 ## Purpose
 
@@ -10,26 +11,52 @@ Lympha. It should be trustworthy, and not claim more than was tested.
 
 ## Shape
 
-One page, built with Astro, with React only for the calculators. No server or accounts. Longer
+Four pages, built with Astro, with React only for the interactive parts. No server or accounts. Longer
 material is linked in the repo. The small amount of maths shared with Lympha is copied, so the
 projects stay independent.
 
-| Section | Content |
+| Page | Content |
 | --- | --- |
-| What it is | Four salts, four bottles, modelled on Lotus Drops, half strength by default. Why make your own. |
-| Mix | What to buy, the mix calculator, then the steps with the reader's amounts filled in. Short safety notes where they matter. |
+| Home | What Snowdrops are, in a few plain lines. No marketing or punchy headlines. New visitors are pointed to Mix. Once bottles are mixed, it shows their labels and points to Brew. The title is always "Snowdrops"; "Your Snowdrops" or "Shared Snowdrops" is a smaller heading below it. |
+| Mix | Four stages, below. |
 | Brew | The brew calculator, and one plain line saying what Lympha is. No pushing the app. |
-| How it was tested | A short paragraph each for drop weights, TDS, GH/KH and taste. Links to the notebook and readings. |
-| Test yours | 1. Weigh 10 drops, five times. 2. Compare TDS with Lotus. 3. GH/KH kit, always beside a reference: Lotus or a freshly weighed salt solution. |
+| Tests | How it was tested: a short paragraph each for dropper calibration, TDS, GH/KH and taste, with graphs and tables, not photos. Links to the notebook and readings. Then how to test yours: TDS against Lotus, and a GH/KH kit, always beside a reference (Lotus or a freshly weighed salt solution). |
+
+A bottle is drawn as its dropper label: symbol and drop weight, such as "Mg 67".
+
+### Mix stages
+
+One stage shows at a time, with Back and Next. Any stage can be opened directly.
+
+1. **Kit.** What to buy, as a plain list.
+2. **Droppers.** Asks whether to measure the droppers or use 72 mg. Measuring opens the calibration
+   form.
+3. **Amounts.** Offers half strength and 60 g, already selected, or a custom setup. Only the custom
+   setup opens the form. The amounts always show.
+4. **Mix.** The six steps on one screen, with the reader's amounts and short safety notes. It ends with
+   "Bottles mixed".
+
+**Dropper calibration** means finding out how much one drop weighs: weigh 10 drops, five times, for each
+dropper, and take the average. It is the recommended path. The 72 mg default can be used instead, but is
+a fair guess only for Lotus round droppers.
+
+Each dropper takes five readings in grams, as shown on the scale, each the weight of 10 drops. Both
+0.01 g and 0.001 g scales work. There is no fixed "0.", because 10 drops from a large dropper can weigh
+over 1 g. The page averages the readings and shows the result as mg per drop.
+
+### What the browser remembers
+
+The setup, the Mix stage, the bottles ticked off while mixing, and whether the bottles are mixed.
+Nothing is sent anywhere.
 
 ## The setup
 
-Both calculators use one setup. Each bottle has three values:
+Mix and Brew use one setup. Each bottle has three values:
 
 | Value | Default | Notes |
 | --- | --- | --- |
 | Strength | 50% of a Lotus round drop | 25–100%. One value for all four until split per bottle. |
-| Drop weight | 72 mg | Varies by dropper. |
+| Drop weight | 72 mg | One per bottle, from dropper calibration. |
 | Total | 60 g | Salt plus water. Original bottles hold about 60 ml. |
 
 ### Mix
@@ -53,8 +80,8 @@ strength and drop weight together. Taking 9.6 g per 100 g of water at 20°C, the
 
 ### Brew
 
-Pick one of the seven recipes in `handoff/data/recipes.json`, credited to its author, and enter a
-water volume. The result is whole drops per bottle.
+Pick one of the seven recipes in `handoff/data/recipes.json`, credited to its author, and enter the
+water as a plain number in ml, 1000 by default. The result is whole drops per bottle.
 
     ppm_per_drop_at_1_l = 8.036 × strength (Mg, Ca) or 4.018 × strength (Na, K)
     drops = round(target_ppm × litres / ppm_per_drop_at_1_l)
@@ -67,15 +94,34 @@ water volume. The result is whole drops per bottle.
 
 ## Sharing
 
-The page address holds the whole setup, every value for every bottle, and updates on edit. It is
-shared as a link or QR code. Opening it shows the setup exactly as made, still editable, with a
-short note: "Using different droppers? Change the drop weights."
+Pressing Share makes a link and a QR code. The address does not change while values are edited.
 
-*Proposed:* the address carries a format version, so old links keep working if the format changes.
+The link opens Home with the shared bottles on it, and offers two ways on:
+
+- **"I have these bottles"** goes to Brew and saves the bottles in the browser. This suits someone
+  sharing the same physical bottles. The QR code can be printed and kept with them.
+- **"I want to make my own"** goes to Mix with the strength and total filled in. Drop weights are not
+  carried over, because they belong to the droppers.
+
+If the browser already holds other bottles, the page asks before replacing them.
+
+The format is `/shared?v=1&s=50&d=72&t=60`:
+
+| Key | Value |
+| --- | --- |
+| `v` | Format version, so old links keep working if the format changes |
+| `s` | Strength, % of a Lotus round drop |
+| `d` | Drop weight, mg |
+| `t` | Total, g |
+
+- One number applies to all four bottles. If they differ, list four in the order Mg, Ca, Na, K:
+  `d=72,70,75,72`.
+- Every value is always written, even defaults, so old links survive a change of defaults.
+- The brew recipe and water volume are left out: the link describes the bottles, not a brew.
 
 ## Licences
 
-MIT for the code. CC BY 4.0 for the recipe, text, test data and photos, so reuse is free with credit.
+MIT for the code. CC BY 4.0 for the recipe, text and test data, so reuse is free with credit.
 
 ## Taste test copy
 

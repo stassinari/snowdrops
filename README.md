@@ -15,5 +15,5 @@ to [Lympha](https://github.com/stassinari/lympha), and neither needs the other.
 
 ## Licence
 
-Code is under the [MIT licence](LICENSE). The recipe, text, test data and photos are under
+Code is under the [MIT licence](LICENSE). The recipe, text and test data are under
 [CC BY 4.0](LICENSE-CC-BY-4.0): use them freely, with credit.

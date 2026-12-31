@@ -1,7 +1,8 @@
 # Website design
 
 **Status:** behaviour agreed on 29 Dec 2026, and split into pages on 31 Dec. The look is
-drawn on the page "All screens" in `designs/snowdrops.fig`. Items marked *proposed* have not been
+drawn on the page "Screens" in `designs/snowdrops.fig`, from the parts on "Components". Older pages,
+including "All screens", are history. Items marked *proposed* have not been
 confirmed by Saverio.
 
 ## Purpose
@@ -22,14 +23,18 @@ projects stay independent.
 | Brew | The brew calculator, and one plain line saying what Lympha is. No pushing the app. |
 | Tests | How it was tested: a short paragraph each for dropper calibration, TDS, GH/KH and taste, with graphs and tables, not photos. Links to the notebook and readings. Then how to test yours: TDS against Lotus, and a GH/KH kit, always beside a reference (Lotus or a freshly weighed salt solution). |
 
-A bottle is drawn as its dropper label: symbol and drop weight, such as "Mg 67".
+A bottle is drawn as its dropper label: symbol and drop weight in mg, such as "Mg 67".
+Home, Brew and Share give the strength beside the labels, and step 6 of mixing puts it on the real
+bottle, because drop counts depend on it.
 
 **Layout.** Phone first. Desktop is drawn in two columns, but one or two is undecided: compare them in
-the built site, where it is a small change.
+the built site, where it is a small change. At 320 px the labels, drop counts and readings wrap onto two
+rows, and the Mix stages show only the current name.
 
 ### Mix stages
 
 One stage shows at a time, with Back and Next. Any stage can be opened directly.
+Next is never disabled: if something is missing, a message says what.
 
 1. **Kit.** What to buy, as a plain list.
 2. **Droppers.** Asks whether to measure the droppers or use 72 mg. Measuring opens the calibration
@@ -38,6 +43,8 @@ One stage shows at a time, with Back and Next. Any stage can be opened directly.
    setup opens the form. The amounts always show.
 4. **Mix.** The six steps on one screen, with the reader's amounts and short safety notes. It ends with
    "Bottles mixed".
+
+When mixing again, Brew keeps using the bottles already mixed until "Bottles mixed" is pressed.
 
 **Dropper calibration** means finding out how much one drop weighs: weigh 10 drops, five times, for each
 dropper, and take the average. It is the recommended path. The 72 mg default can be used instead, but is
@@ -58,7 +65,8 @@ Nothing is sent anywhere.
 - **Background:** one green all over, light or dark. No separate header band.
 - **Theme:** light and dark. *Proposed:* it follows the device setting.
 - **Shades:** four light and four dark are still in the running. A picker in the footer sets one of
-  each, so they can be compared on real devices. The browser remembers the choice, and it applies to
+  each, so they can be compared on real devices. Picking a shade shows it at once, whatever the
+  device setting. The browser remembers the choice, and it applies to
   every page. Mint and Forest are only the starting pair. Once a pair is chosen, the picker can go.
 - **Type:** Besley for headings and drop counts, Public Sans for everything else.
 - **Bottle colours:** hardness is warm, alkalinity is cool. They stay clear of Lotus's colours. Green
@@ -70,6 +78,10 @@ Nothing is sent anywhere.
   border. Empty radio circles are filled like checkboxes: white in the light theme.
 - **Flower:** geometric, with real gaps between the petals, not outlines. The large one, with its stem,
   is on Home only. The small logo is just the three petals.
+- **States:** keyboard focus is a 3 px ring in the text colour. Errors and warnings have an icon and
+  words, never colour alone.
+- **Sizes:** apart from chart marks, sizes, spaces, radii and lines come from the variables in the design file ("Type",
+  "Space" and "Layout"). There are eight text sizes.
 
 | Light | Page | Dark | Page |
 | --- | --- | --- | --- |
@@ -132,6 +144,7 @@ water as a plain number in ml, 1000 by default. The result is whole drops per bo
 - Drop weight and total do not appear here: the salt was already weighed for the dropper.
 - Check: Rao's Recipe at 1 L and 50% gives Mg 8, Ca 10, Na 6, K 4.
 - There are no custom water recipes in the first version.
+- *Proposed:* with no bottles saved, the counts are for half strength, and the page says so.
 
 ## Sharing
 

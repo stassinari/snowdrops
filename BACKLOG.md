@@ -4,7 +4,7 @@ In rough order. Finished items are deleted.
 
 ## Website
 
-- [ ] Refine the UI and UX further, using design skills. Comes before planning the build.
+- [ ] Review the redrawn screens on the page "Screens". Comes before planning the build.
 - [ ] Review `docs/design.md` as a whole, then plan the build.
 - [ ] Find a published source for sodium bicarbonate solubility.
 - [ ] Copy the notebook, recipe and test data the site links to out of `handoff/`, first
@@ -17,7 +17,7 @@ In rough order. Finished items are deleted.
 - [ ] Refine the flower: a small logo (three petals, also the favicon) and the large one with its stem.
       Can be done alongside the build.
 - [ ] Add link and QR sharing.
-- [ ] Write the copy.
+- [ ] Review and write the copy. All of it is draft.
 - [ ] Choose hosting and an address.
 
 ## Later

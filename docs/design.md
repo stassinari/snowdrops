@@ -24,6 +24,9 @@ projects stay independent.
 
 A bottle is drawn as its dropper label: symbol and drop weight, such as "Mg 67".
 
+**Layout.** Phone first. Desktop is drawn in two columns, but one or two is undecided: compare them in
+the built site, where it is a small change.
+
 ### Mix stages
 
 One stage shows at a time, with Back and Next. Any stage can be opened directly.
@@ -74,7 +77,8 @@ Mix and Brew use one setup. Each bottle has three values:
 | Sodium | 2.81 g | 57.19 g |
 | Potassium | 3.35 g | 56.65 g |
 
-**Sodium limit.** The calculator warns when sodium will not fully dissolve. This depends on
+**Sodium limit.** The calculator warns when sodium will not fully dissolve, gives the highest strength
+that will, and offers to set sodium to 50%. This depends on
 strength and drop weight together. Taking 9.6 g per 100 g of water at 20°C, the ceiling is about
 93% with 72 mg drops and 65% with 50 mg drops. The solubility figure needs a published source.
 
@@ -103,7 +107,8 @@ The link opens Home with the shared bottles on it, and offers two ways on:
 - **"I want to make my own"** goes to Mix with the strength and total filled in. Drop weights are not
   carried over, because they belong to the droppers.
 
-If the browser already holds other bottles, the page asks before replacing them.
+If the browser already holds other bottles, the page asks before replacing them. *Proposed:* it also
+offers to brew without saving.
 
 The format is `/shared?v=1&s=50&d=72&t=60`:
 

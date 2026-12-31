@@ -1,8 +1,8 @@
 # Website design
 
-**Status:** behaviour agreed on 29 Dec 2026, and split into pages on 31 Dec. The look is being
-drawn in greyscale in `designs/snowdrops.fig`. Items marked *proposed* have not been confirmed by
-Saverio.
+**Status:** behaviour agreed on 29 Dec 2026, and split into pages on 31 Dec. The look is
+drawn on the page "All screens" in `designs/snowdrops.fig`. Items marked *proposed* have not been
+confirmed by Saverio.
 
 ## Purpose
 
@@ -49,8 +49,43 @@ over 1 g. The page averages the readings and shows the result as mg per drop.
 
 ### What the browser remembers
 
-The setup, the Mix stage, the bottles ticked off while mixing, and whether the bottles are mixed.
+The setup, the Mix stage, the bottles ticked off while mixing, whether the bottles are mixed, and the
+shade picked for light and dark.
 Nothing is sent anywhere.
+
+## Look
+
+- **Background:** one green all over, light or dark. No separate header band.
+- **Theme:** light and dark. *Proposed:* it follows the device setting.
+- **Shades:** four light and four dark are still in the running. A picker in the footer sets one of
+  each, so they can be compared on real devices. The browser remembers the choice, and it applies to
+  every page. Mint and Forest are only the starting pair. Once a pair is chosen, the picker can go.
+- **Type:** Besley for headings and drop counts, Public Sans for everything else.
+- **Bottle colours:** hardness is warm, alkalinity is cool. They stay clear of Lotus's colours. Green
+  is kept for the site, so no bottle uses it. Colour never stands alone: the symbol is always there.
+- **Bottle chips:** the same width within a table or chart, with the text centred.
+- **Buttons and radio pickers:** filled, never outline only. Secondary buttons and unselected pickers
+  are slightly lighter than the page. A selected picker also gets a border.
+- **Flower:** geometric, with real gaps between the petals, not outlines. The large one, with its stem,
+  is on Home only. The small logo is just the three petals.
+
+| Light | Page | Dark | Page |
+| --- | --- | --- | --- |
+| Mint | `#B5E3A8` | Forest | `#0F3521` |
+| Fresh | `#BCE08C` | Night | `#16281D` |
+| Pale | `#D3EBB1` | Midnight | `#0F1D15` |
+| Sage | `#BFD6A0` | Pine | `#112C28` |
+
+| Colour | Light | Dark |
+| --- | --- | --- |
+| Text | `#14271F` | `#EDF5EA` |
+| Main button | `#1D5C38` | `#BCE08C` |
+| Magnesium, orange | `#F2933F` | `#E88B38` |
+| Calcium, yellow | `#FBD75B` | `#EFCB52` |
+| Sodium, sky blue | `#A5D3F7` | `#93C6EE` |
+| Potassium, violet | `#A198F2` | `#968CEB` |
+
+The rest are in the "Shades" variables in the design file.
 
 ## The setup
 

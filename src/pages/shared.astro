@@ -1,0 +1,12 @@
+---
+import Hero from '../components/Hero.astro'
+import { Shared } from '../components/Shared'
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Shared" description="A set of Snowdrops shared by link." unlisted>
+  <div class="stack">
+    <Hero />
+    <noscript><p class="note">Reading the link needs JavaScript.</p></noscript>
+    <Shared client:load />
+  </div>
+</Layout>

@@ -107,7 +107,7 @@ Mix and Brew use one setup. Each bottle has three values:
 | Value | Default | Notes |
 | --- | --- | --- |
 | Strength | 50% of a Lotus round drop | 25–100%. One value for all four until split per bottle. |
-| Drop weight | 72 mg | One per bottle, from dropper calibration. Rounded to whole mg, so the label, link and amounts agree. 20–150 mg. |
+| Drop weight | 72 mg | One per bottle, from dropper calibration. Rounded to whole mg, so the label, link and amounts agree. 30–150 mg. |
 | Total | 60 g | Salt plus water. Original bottles hold about 60 ml. 10–1,000 g. |
 
 ### Mix
@@ -116,7 +116,7 @@ Mix and Brew use one setup. Each bottle has three values:
     water_g = total_g − salt_g
 
 0.08036 is the mmol of salt in one Lotus round drop. Molar masses are in
-`handoff/data/snowdrops.json`. Default amounts:
+`src/lib/minerals.ts`. Default amounts:
 
 | Bottle | Salt | Water |
 | --- | --- | --- |
@@ -127,14 +127,20 @@ Mix and Brew use one setup. Each bottle has three values:
 
 **Sodium limit.** The calculator warns when sodium will not fully dissolve, gives the highest strength
 that will, and offers to set sodium to 50%. Where 50% is too close to the limit, it offers the
-highest 5% step that is at least 5 points below it: 40% for 35 mg drops. The warning also shows on
+highest 5% step that is at least 5 points below it: 35% for 35 mg drops. The warning also shows on
 the standard setup. This depends on
-strength and drop weight together. Taking 9.6 g per 100 g of water at 20°C, the ceiling is about
-93% with 72 mg drops and 65% with 50 mg drops. The solubility figure needs a published source.
+strength and drop weight together. The solubility used is 9.3 g per 100 g of water at 20°C, from
+[International Chemical Safety Card 1044](https://www.inchem.org/documents/icsc/icsc/eics1044.htm).
+The card says "g/100ml", and I read that as water, the cautious way. The ceiling is about 90% with
+72 mg drops and 63% with 50 mg drops.
+
+Potassium gets the same warning, using 333 g/l from
+[Honeywell](https://lab.honeywell.com/shop/potassium-bicarbonate-12602). It appears only near full
+strength with drops of 32 mg or less.
 
 ### Brew
 
-Pick one of the seven recipes in `handoff/data/recipes.json`, credited to its author, and enter the
+Pick one of the seven recipes in `src/lib/brew.ts`, credited to its author, and enter the
 water as a plain number in ml, 1000 by default and up to 10,000. The recipe list is the device's own. The result is whole drops per bottle.
 
     ppm_per_drop_at_1_l = 8.036 × strength (Mg, Ca) or 4.018 × strength (Na, K)
@@ -155,13 +161,14 @@ The link opens Home with the shared bottles on it, and offers two ways on:
 
 - **"I have these bottles"** goes to Brew and saves the bottles in the browser. This suits someone
   sharing the same physical bottles. The QR code can be printed and kept with them.
+  A setup already being worked on in Mix is kept.
 - **"I want to make my own"** goes to Mix with the strength and total filled in. Drop weights are not
   carried over, because they belong to the droppers.
 
 If the browser already holds other bottles, the page asks before replacing them. It also
 offers to brew without saving.
 
-The format is `/shared?v=1&s=50&d=72&t=60`:
+The format is `/shared/?v=1&s=50&d=72&t=60`:
 
 | Key | Value |
 | --- | --- |
@@ -181,8 +188,9 @@ The format is `/shared?v=1&s=50&d=72&t=60`:
   nothing loads from third parties.
 - The maths, share links and saved data are plain modules in `src/lib`, tested with Vitest. The
   flows are tested in a real browser with Playwright.
-- Hosted on GitHub Pages for now. The final address will be `snowdrops.saverio.dev` or
-  `saverio.dev/snowdrops`. Settle it before printing a QR code.
+- The Tests page reads its figures from `data/`, so the charts and the files cannot disagree.
+- Hosted on GitHub Pages for now, from the `website` branch, once the tests pass. The final address
+  will be `snowdrops.saverio.dev` or `saverio.dev/snowdrops`. Settle it before printing a QR code.
 - Factual claims on the site, such as solubility, link to their source.
 
 ## Licences

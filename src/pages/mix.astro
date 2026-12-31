@@ -1,0 +1,8 @@
+---
+import { Mix } from '../components/Mix'
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Mix" current="mix" description="What to buy, how to measure the droppers, and how much salt and water goes in each bottle.">
+  <noscript><p class="note">The stages and amounts need JavaScript.</p></noscript>
+  <Mix client:load />
+</Layout>

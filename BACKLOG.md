@@ -4,21 +4,16 @@ In rough order. Finished items are deleted.
 
 ## Website
 
-- [ ] Review the redrawn screens on the page "Screens". Comes before planning the build.
-- [ ] Review `docs/design.md` as a whole, then plan the build.
-- [ ] Find a published source for sodium bicarbonate solubility.
-- [ ] Copy the notebook, recipe and test data the site links to out of `handoff/`, first
-      checking it against the photos and adding any readings found only there. The photos stay
-      private.
-- [ ] Build the calculations, with tests.
-- [ ] Build the pages and calculators.
-- [ ] Compare one and two columns on desktop.
-- [ ] Choose one light and one dark shade on real devices, using the picker in the footer.
+- [ ] Review and edit the copy. All of it is draft.
+- [ ] Choose one light and one dark shade on real devices, using the picker in the footer. Then remove
+      the picker.
+- [ ] Compare one and two columns on desktop, using the switch in the footer. Then remove the switch.
+- [ ] Go through the site with a screen reader.
+- [ ] Print the Share page on paper, and scan the code from it.
 - [ ] Refine the flower: a small logo (three petals, also the favicon) and the large one with its stem.
-      Can be done alongside the build.
-- [ ] Add link and QR sharing.
-- [ ] Review and write the copy. All of it is draft.
-- [ ] Choose hosting and an address.
+- [ ] Choose the final address: `snowdrops.saverio.dev` or `saverio.dev/snowdrops`. Before printing any
+      QR code to keep.
+- [ ] Merge `website` into `main`.
 
 ## Later
 

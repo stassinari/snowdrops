@@ -1,0 +1,144 @@
+---
+import '@fontsource-variable/besley/wght.css'
+import '@fontsource-variable/public-sans/wght.css'
+import '../styles/global.css'
+import Logo from '../components/Logo.astro'
+import { path } from '../lib/paths'
+import { shadeList, shadesCss } from '../lib/shades'
+
+interface Props {
+  title?: string
+  description: string
+  current?: 'mix' | 'brew' | 'tests'
+  unlisted?: boolean
+}
+const { title, description, current, unlisted } = Astro.props
+const repo = 'https://github.com/stassinari/snowdrops'
+const menu = [['mix', 'Mix'], ['brew', 'Brew'], ['tests', 'Tests']]
+const pickers = [
+  { theme: 'light', name: 'Light', shades: shadeList('light') },
+  { theme: 'dark', name: 'Dark', shades: shadeList('dark') },
+]
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Snowdrops` : 'Snowdrops: open coffee minerals'}</title>
+    <meta name="description" content={description} />
+    {unlisted && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
+    <style is:inline set:html={shadesCss} />
+    <script is:inline>
+      // Runs before anything is drawn, so the page never flashes the wrong shade.
+      ;(() => {
+        const root = document.documentElement
+        const dark = matchMedia('(prefers-color-scheme: dark)')
+        const read = (key) => { try { return localStorage.getItem(key) } catch { return null } }
+        const write = (key, value) => { try { localStorage.setItem(key, value) } catch {} }
+        const device = () => (dark.matches ? 'dark' : 'light')
+        let shades = { light: 'mint', dark: 'forest', shown: null, device: null }
+        try { shades = { ...shades, ...JSON.parse(read('snowdrops-shades')) } } catch {}
+        const show = () => {
+          // A picked shade stays until the device switches between light and dark.
+          if (shades.shown && shades.device !== device()) {
+            shades.shown = null
+            write('snowdrops-shades', JSON.stringify(shades))
+          }
+          root.dataset.shade = shades[shades.shown ?? device()]
+        }
+        show()
+        dark.addEventListener('change', show)
+        window.shades = {
+          current: () => shades,
+          pick(theme, id) {
+            shades = { ...shades, [theme]: id, shown: theme, device: device() }
+            write('snowdrops-shades', JSON.stringify(shades))
+            show()
+          },
+        }
+        root.dataset.columns = read('snowdrops-columns') === '1' ? '1' : '2'
+        if (read('snowdrops') || location.hash || location.search) {
+          root.classList.add('restoring')
+          setTimeout(() => root.classList.remove('restoring'), 3000)
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap">
+        <a class="brand" href={path()}><Logo />Snowdrops</a>
+        <nav class="menu" aria-label="Main">
+          {menu.map(([id, name]) => <a href={path(`${id}/`)} aria-current={current === id ? 'page' : undefined}>{name}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1"><slot /></main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-line">
+          <p>Independent, and not affiliated with Lotus Coffee Products.</p>
+          <nav aria-label="Licences and source">
+            <a href={`${repo}/blob/main/LICENSE`}>Code MIT</a>
+            <a href={`${repo}/blob/main/LICENSE-CC-BY-4.0`}>Recipe, text and data CC BY 4.0</a>
+            <a href={repo}>GitHub</a>
+          </nav>
+        </div>
+        <div class="pickers">
+          {pickers.map(({ theme, name, shades }) => (
+            <fieldset data-theme={theme}>
+              <legend>{name}: <span data-name>{shades[0].name}</span></legend>
+              <div>
+                {shades.map((shade) => (
+                  <label class="swatch" title={shade.name}>
+                    <input type="radio" name={`shade-${theme}`} value={shade.id} aria-label={shade.name} />
+                    <span style={`--swatch:${shade.page}`}></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <fieldset class="columns-picker">
+            <legend>Columns</legend>
+            <div>
+              <label><input type="radio" name="columns" value="2" />Two</label>
+              <label><input type="radio" name="columns" value="1" />One</label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const shades = (window as any).shades
+      const sync = () => {
+        for (const set of document.querySelectorAll<HTMLElement>('fieldset[data-theme]')) {
+          const input = set.querySelector<HTMLInputElement>(`[value="${shades.current()[set.dataset.theme!]}"]`)
+          if (!input) continue
+          input.checked = true
+          set.querySelector('[data-name]')!.textContent = input.ariaLabel
+        }
+      }
+      // Click rather than change: picking the one already picked shows it too.
+      for (const set of document.querySelectorAll<HTMLElement>('fieldset[data-theme]')) {
+        set.addEventListener('click', (event) => {
+          if (!(event.target instanceof HTMLInputElement)) return
+          shades.pick(set.dataset.theme, event.target.value)
+          sync()
+        })
+      }
+      sync()
+
+      const root = document.documentElement
+      for (const input of document.querySelectorAll<HTMLInputElement>('[name=columns]')) {
+        input.checked = input.value === root.dataset.columns
+        input.addEventListener('change', () => {
+          root.dataset.columns = input.value
+          try { localStorage.setItem('snowdrops-columns', input.value) } catch {}
+        })
+      }
+    </script>
+  </body>
+</html>

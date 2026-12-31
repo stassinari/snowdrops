@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { tdsRatios, titrationResults, waterDrops } from '../lib/data'
+
+const repo = `https://github.com/stassinari/snowdrops/blob/${process.env.REPO_REF ?? 'main'}`
+const longest = Math.max(...waterDrops.map((d) => d.mg))
+const [from, to] = [0.9, 1.2]
+const at = (ratio: number) => `left:${(((ratio - from) / (to - from)) * 100).toFixed(1)}%`
+const chip = (symbol: string | null) => ['chip', symbol?.toLowerCase()]
+---
+<Layout title="Tests" current="tests" description="How Snowdrops were tested against Lotus Drops, and how to test your own.">
+  <div class="stack">
+    <h1>Tests</h1>
+    <h2>How it was tested</h2>
+    <div class="cols">
+      <section class="group loose">
+        <h3>Dropper calibration</h3>
+        <p>10 drops of water were weighed five times for each of five droppers. They averaged 72 mg a drop, but differed by up to 15%.</p>
+        <ul class="bars">
+          {waterDrops.map(({ symbol, mg }) => (
+            <li>
+              <span class:list={chip(symbol)}>{symbol ?? 'Spare'}</span>
+              <span class="bar" style={`width:${((mg / longest) * 100).toFixed(1)}%`} />
+              <span>{mg.toFixed(1)}<span class="hide"> mg</span></span>
+            </li>
+          ))}
+        </ul>
+        <p class="small mute">Average drop, mg</p>
+      </section>
+      <section class="group loose">
+        <h3>TDS</h3>
+        <p>10 Snowdrops were compared with 5 Lotus drops in 200 g of pure water. Potassium read further from its expected value than the others.</p>
+        <ul class="dots">
+          {tdsRatios.map(({ symbol, measured, expected }) => (
+            <li>
+              <span class:list={chip(symbol)}>{symbol}</span>
+              <span class="axis" aria-hidden="true">
+                <i class="same" style={at(1)} /><i class="expected" style={at(expected)} /><i class="measured" style={at(measured)} />
+              </span>
+              <span><span class="hide">measured </span>{measured.toFixed(2)}×<span class="hide">, expected {expected.toFixed(2)}×</span></span>
+            </li>
+          ))}
+        </ul>
+        <p class="small mute">Strength compared with Lotus: 1.00× is the same.</p>
+        <p class="key" aria-hidden="true">
+          <span><i class="measured" />measured</span><span><i class="expected" />expected</span><span><i class="same" />same as Lotus</span>
+        </p>
+      </section>
+      <section class="group loose">
+        <h3>GH and KH</h3>
+        <p>GH measures hardness and KH alkalinity. An aquarium kit read high by an amount that changed between sessions. Lotus read high too, so a reference is needed every time.</p>
+        <table>
+          <thead><tr><th scope="col">Bottle</th><th scope="col">Round 1</th><th scope="col">Round 2</th></tr></thead>
+          <tbody>
+            {titrationResults.map(({ symbol, name, rounds }) => (
+              <tr>
+                <th scope="row"><span><span class:list={chip(symbol)}>{name}</span></span></th>
+                {rounds.map((result) => <td>{result ?? '–'}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="small mute">Reading compared with the calculated value. Round 2 was a later session, with a new Lotus calcium bottle. A dash means not tested.</p>
+      </section>
+      <section class="group loose">
+        <h3>Taste</h3>
+        <p>In a blind tasting, two people couldn’t pick out the Snowdrops cup, which had accidentally been given half the intended dose. The only thing this proves is that the author has terrible taste buds.</p>
+        <p class="links">
+          <a class="link" href={`${repo}/docs/notebook.md`}>Notebook</a>
+          <a class="link" href={`${repo}/data/README.md`}>All readings</a>
+        </p>
+      </section>
+    </div>
+    <hr class="rule" />
+    <h2>Test yours</h2>
+    <ol class="steps loose">
+      <li><span>Compare TDS. Compare with Lotus in the same amount of pure water. At half strength, use two Snowdrops for each Lotus round drop.</span></li>
+      <li><span>Test GH and KH. Always test a reference alongside: Lotus, or a freshly weighed salt solution.</span></li>
+    </ol>
+  </div>
+</Layout>

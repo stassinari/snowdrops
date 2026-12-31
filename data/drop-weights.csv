@@ -1,0 +1,56 @@
+session,dropper,bottle,liquid,reading,ten_drops_g
+water,Na 68,Lotus sodium,pure water,1,0.687
+water,Na 68,Lotus sodium,pure water,2,0.657
+water,Na 68,Lotus sodium,pure water,3,0.632
+water,Na 68,Lotus sodium,pure water,4,0.700
+water,Na 68,Lotus sodium,pure water,5,0.718
+water,K 76,Lotus potassium,pure water,1,0.770
+water,K 76,Lotus potassium,pure water,2,0.771
+water,K 76,Lotus potassium,pure water,3,0.708
+water,K 76,Lotus potassium,pure water,4,0.766
+water,K 76,Lotus potassium,pure water,5,0.801
+water,Mg 67,Lotus magnesium,pure water,1,0.675
+water,Mg 67,Lotus magnesium,pure water,2,0.645
+water,Mg 67,Lotus magnesium,pure water,3,0.695
+water,Mg 67,Lotus magnesium,pure water,4,0.672
+water,Mg 67,Lotus magnesium,pure water,5,0.676
+water,71,Lotus calcium 1,pure water,1,0.754
+water,71,Lotus calcium 1,pure water,2,0.735
+water,71,Lotus calcium 1,pure water,3,0.683
+water,71,Lotus calcium 1,pure water,4,0.705
+water,71,Lotus calcium 1,pure water,5,0.650
+water,Ca 77,Lotus calcium 2,pure water,1,0.759
+water,Ca 77,Lotus calcium 2,pure water,2,0.801
+water,Ca 77,Lotus calcium 2,pure water,3,0.739
+water,Ca 77,Lotus calcium 2,pure water,4,0.786
+water,Ca 77,Lotus calcium 2,pure water,5,0.778
+swap,Ca 77,Lotus magnesium,pure water,1,0.784
+swap,Ca 77,Lotus magnesium,pure water,2,0.778
+swap,Ca 77,Lotus magnesium,pure water,3,0.781
+swap,Ca 77,Lotus magnesium,pure water,4,0.772
+swap,Ca 77,Lotus magnesium,pure water,5,0.759
+swap,Mg 67,Lotus calcium 2,pure water,1,0.684
+swap,Mg 67,Lotus calcium 2,pure water,2,0.700
+swap,Mg 67,Lotus calcium 2,pure water,3,0.647
+swap,Mg 67,Lotus calcium 2,pure water,4,0.692
+swap,Mg 67,Lotus calcium 2,pure water,5,0.626
+concentrate,Na 68,Snowdrops sodium,concentrate,1,0.705
+concentrate,Na 68,Snowdrops sodium,concentrate,2,0.728
+concentrate,Na 68,Snowdrops sodium,concentrate,3,0.747
+concentrate,Na 68,Snowdrops sodium,concentrate,4,0.758
+concentrate,Na 68,Snowdrops sodium,concentrate,5,0.737
+concentrate,K 76,Snowdrops potassium,concentrate,1,0.803
+concentrate,K 76,Snowdrops potassium,concentrate,2,0.797
+concentrate,K 76,Snowdrops potassium,concentrate,3,0.803
+concentrate,K 76,Snowdrops potassium,concentrate,4,0.789
+concentrate,K 76,Snowdrops potassium,concentrate,5,0.789
+concentrate,Mg 67,Snowdrops magnesium,concentrate,1,0.669
+concentrate,Mg 67,Snowdrops magnesium,concentrate,2,0.641
+concentrate,Mg 67,Snowdrops magnesium,concentrate,3,0.650
+concentrate,Mg 67,Snowdrops magnesium,concentrate,4,0.642
+concentrate,Mg 67,Snowdrops magnesium,concentrate,5,0.688
+concentrate,Ca 77,Snowdrops calcium,concentrate,1,0.784
+concentrate,Ca 77,Snowdrops calcium,concentrate,2,0.791
+concentrate,Ca 77,Snowdrops calcium,concentrate,3,0.803
+concentrate,Ca 77,Snowdrops calcium,concentrate,4,0.800
+concentrate,Ca 77,Snowdrops calcium,concentrate,5,0.786

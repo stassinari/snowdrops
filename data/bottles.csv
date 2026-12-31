@@ -1,0 +1,5 @@
+dropper,mineral,salt,formula,molar_mass_g_mol,target_salt_g,salt_g,total_g,concentrate_drop_mg
+Mg 67,Mg,Magnesium chloride hexahydrate,MgCl2·6H2O,203.30,6.084,6.088,50.01,65.8
+Ca 77,Ca,Calcium chloride dihydrate,CaCl2·2H2O,147.01,3.817,3.820,50.00,79.3
+Na 68,Na,Sodium bicarbonate,NaHCO3,84.01,2.486,2.487,49.99,73.5
+K 76,K,Potassium bicarbonate,KHCO3,100.12,2.635,2.636,50.05,79.6

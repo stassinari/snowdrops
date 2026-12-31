@@ -17,4 +17,4 @@ export function parseInRange(text: string, range: Range): number | null {
 
 export const inRange = (value: number, { min, max }: Range) => value >= min && value <= max
 
-export const all = <T>(values: readonly (T | null)[]): values is readonly T[] => values.every((v) => v !== null)
+export const all = <T>(values: readonly (T | null)[]): values is T[] => values.every((v) => v !== null)

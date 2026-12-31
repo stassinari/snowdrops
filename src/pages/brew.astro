@@ -1,0 +1,8 @@
+---
+import { Brew } from '../components/Brew'
+import Layout from '../layouts/Layout.astro'
+---
+<Layout title="Brew" current="brew" description="Pick a water recipe and count the drops from each bottle.">
+  <noscript><p class="note">The calculator needs JavaScript.</p></noscript>
+  <Brew client:load />
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Hero from '../components/Hero.astro'
+import { Home } from '../components/Home'
+import Layout from '../layouts/Layout.astro'
+---
+<Layout description="Four open mineral concentrates for coffee: how to mix them, count the drops and test them.">
+  <div class="stack">
+    <Hero />
+    <Home client:load />
+  </div>
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { path } from '../lib/paths'
+---
+<Layout title="Not found" description="This page does not exist." unlisted>
+  <div class="stack">
+    <h1>Page not found</h1>
+    <p>Nothing has sprouted here.</p>
+    <a class="link" href={path()}>Go to the home page</a>
+  </div>
+</Layout>

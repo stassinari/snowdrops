@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "test:flows": "astro build && playwright test"
+    "test:flows": "BASE_PATH=/snowdrops astro build && BASE_PATH=/snowdrops playwright test"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.12",
@@ -28,5 +28,9 @@
     "@types/react-dom": "^19.3.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.30.2"
 }

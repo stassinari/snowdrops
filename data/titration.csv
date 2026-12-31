@@ -1,0 +1,19 @@
+round,bottle,test,drops,drops_g,water_g,expected_degrees,run,count_low,count_high,kept,note
+1,Mg 67,GH,3,0.206,40.000,17.3,1,18,18,no,learning the method
+1,Mg 67,GH,3,0.206,40.000,17.3,2,16,17,no,learning the method; uncertain
+1,Mg 67,GH,3,0.206,40.000,17.3,3,20,20,yes,
+1,Mg 67,GH,3,0.206,40.000,17.3,4,20,20,yes,
+1,Ca 77,GH,3,0.238,39.996,17.3,1,20,20,yes,"overwritten on the sheet, and may say 19-20"
+1,Ca 77,GH,3,0.238,39.996,17.3,2,20,20,yes,
+1,Na 68,KH,6,0.437,40.004,18.0,1,22,22,yes,
+1,Na 68,KH,6,0.437,40.004,18.0,2,21,21,yes,
+1,K 76,KH,6,0.484,40.005,17.7,1,20,20,yes,
+1,K 76,KH,6,0.484,40.005,17.7,2,21,21,yes,
+2,Ca 77,GH,4,0.330,40.016,23.9,1,25,25,yes,
+2,Ca 77,GH,4,0.330,40.016,23.9,2,25,25,yes,
+2,Lotus Ca,GH,2,0.170,40.012,22.5,1,21,21,no,first run of the session; rusty
+2,Lotus Ca,GH,2,0.170,40.012,22.5,2,24,24,yes,
+2,Na 68,KH,6,0.465,40.000,19.1,1,20,21,yes,
+2,Na 68,KH,6,0.465,40.000,19.1,2,20,21,yes,
+2,Lotus Na,KH,3,0.164,39.990,,1,,15,no,overshot by adding 5 drops at once
+2,Lotus Na,KH,3,0.164,39.990,,2,14,15,yes,"light drops, so no expected value"

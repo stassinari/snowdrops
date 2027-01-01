@@ -36,6 +36,14 @@ for (const [name, address, saved] of pages) {
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(overflow, 'sideways scroll').toBeLessThanOrEqual(0)
+    // Fonts are wider on some systems, so content that only just fits the screen is caught here.
+    if (info.project.name === 'small phone') {
+      const past = await page.evaluate(() => {
+        const main = document.querySelector('main')!
+        return main.scrollWidth - main.clientWidth
+      })
+      expect(past, 'content past the margin').toBeLessThanOrEqual(0)
+    }
     const cut = await page.evaluate(() =>
       [...document.querySelectorAll('.tile, .chip, .button, td, .count')]
         .filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')

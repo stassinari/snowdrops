@@ -148,11 +148,11 @@ p a { color: inherit; text-underline-offset: 3px; }
 .tile .count.long { font-size: 2.125rem; line-height: 3.45rem; }
 
 /* Home */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
 .hero h1 { font-size: var(--size-hero); }
 .hero p { color: var(--mute); }
 .flower { width: 148px; height: auto; margin-right: -12px; }
-@media (max-width: 374px) { .flower { width: 98px; margin-right: 0; } }
+@media (max-width: 374px) { .flower { flex: 0 1 98px; min-width: 0; margin-right: 0; } }
 @media (min-width: 900px) { .flower { width: 200px; } }
 
 /* Mix */

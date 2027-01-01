@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  use: { baseURL: url, trace: 'retain-on-failure' },
+  // Without reduced motion, contrast is sometimes measured while a button is still fading.
+  use: { baseURL: url, trace: 'retain-on-failure', contextOptions: { reducedMotion: 'reduce' } },
   webServer: { command: 'pnpm preview --port 4329', url, reuseExistingServer: !process.env.CI },
   projects: [
     { name: 'phone', use: { viewport: { width: 390, height: 844 }, hasTouch: true } },

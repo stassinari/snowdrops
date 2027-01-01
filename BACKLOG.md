@@ -13,7 +13,6 @@ In rough order. Finished items are deleted.
 - [ ] Refine the flower: a small logo (three petals, also the favicon) and the large one with its stem.
 - [ ] Choose the final address: `snowdrops.saverio.dev` or `saverio.dev/snowdrops`. Before printing any
       QR code to keep.
-- [ ] Merge `website` into `main`.
 
 ## Later
 
